@@ -24,12 +24,7 @@ export const PASO1: Record<string, Check> = {
 };
 
 export const PASO2: Record<string, Check> = {
-  localidad: req("Escribí tu localidad."),
   provincia: req("Elegí tu provincia."),
-  tipo_matricula: req("Elegí el tipo de matrícula."),
-  especialidad: req("Elegí tu especialidad."),
-  marca_actual: req("Elegí una opción."),
-  blanqueamientos_mes: req("Elegí una opción."),
 };
 
 export const PASO2_ENVIO: Record<string, Check> = {

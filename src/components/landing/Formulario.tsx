@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Estado } from "@/lib/data";
-import { ESPECIALIDADES, MARCAS, PASO1, PASO2, PASO2_ENVIO, PROVINCIAS, TIPOS_MATRICULA, VOLUMENES, validar } from "@/lib/validate";
+import { PASO1, PASO2, PASO2_ENVIO, PROVINCIAS, validar } from "@/lib/validate";
 import { leerUtm } from "./Pixel";
 import { Arrow, Check as CheckIcon, External, WaIcon, WebLink, ease, fechaLarga, track, useLanding, waLink } from "./shared";
 
@@ -34,27 +34,6 @@ function Select({ id, value, onChange, opciones, placeholder, invalid }: { id: s
       <option value="">{placeholder}</option>
       {opciones.map((o) => <option key={o}>{o}</option>)}
     </select>
-  );
-}
-
-// Opciones de un toque (menos interacciones que un desplegable en el celular)
-function Chips({ id, label, value, onChange, opciones, error }: { id: string; label: string; value: string; onChange: (v: string) => void; opciones: string[]; error?: string }) {
-  return (
-    <fieldset className="sm:col-span-2" aria-describedby={error ? `${id}-err` : undefined}>
-      <legend className="mb-2 text-[15px] font-medium text-pearl">{label} <span className="text-signature">*</span></legend>
-      <div className="flex flex-wrap gap-2" role="radiogroup">
-        {opciones.map((o, i) => {
-          const on = value === o;
-          return (
-            <label key={o} className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border px-4 text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-champagne ${on ? "border-champagne bg-champagne/15 text-pearl" : error ? "border-danger text-sand" : "border-line-dark text-sand hover:border-[#5a534a]"}`}>
-              <input id={i === 0 ? id : undefined} type="radio" name={id} value={o} checked={on} onChange={() => onChange(o)} className="sr-only" />
-              {o}
-            </label>
-          );
-        })}
-      </div>
-      {error && <p id={`${id}-err`} className="mt-1.5 text-[14px] text-danger">{error}</p>}
-    </fieldset>
   );
 }
 
@@ -359,20 +338,9 @@ export default function Formulario({ onEstado, onSeleccion }: { onEstado: (e: Es
                           </Campo>
                         </>
                       )}
-                      <Campo id="localidad" label="Localidad donde atendés" error={err.localidad}>
-                        <input {...inp("localidad", { autoComplete: "address-level2", enterKeyHint: "next" })} />
-                      </Campo>
-                      <Campo id="provincia" label="Provincia" error={err.provincia} full={d.entrega === "envio"}>
+                      <Campo id="provincia" label="Provincia donde atendés" error={err.provincia} full>
                         <Select id="provincia" value={String(d.provincia)} onChange={set("provincia")} opciones={PROVINCIAS} placeholder="Elegí una provincia" invalid={Boolean(err.provincia)} />
                       </Campo>
-                    </div>
-
-                    <p className="mb-5 mt-8 border-t border-line-dark pt-7 text-[12px] font-medium uppercase tracking-[0.26em] text-champagne">Sobre tu práctica</p>
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <Chips id="tipo_matricula" label="Tipo de matrícula" value={String(d.tipo_matricula)} onChange={set("tipo_matricula")} opciones={TIPOS_MATRICULA} error={err.tipo_matricula} />
-                      <Chips id="especialidad" label="Especialidad" value={String(d.especialidad)} onChange={set("especialidad")} opciones={ESPECIALIDADES} error={err.especialidad} />
-                      <Chips id="marca_actual" label="¿Qué blanqueamiento ambulatorio usás hoy?" value={String(d.marca_actual)} onChange={set("marca_actual")} opciones={MARCAS} error={err.marca_actual} />
-                      <Chips id="blanqueamientos_mes" label="¿Cuántos blanqueamientos ambulatorios hacés por mes?" value={String(d.blanqueamientos_mes)} onChange={set("blanqueamientos_mes")} opciones={VOLUMENES} error={err.blanqueamientos_mes} />
                     </div>
 
                     <div className="mt-8 grid gap-4 border-t border-line-dark pt-7">
